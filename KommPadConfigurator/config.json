@@ -176,8 +176,8 @@
         "display": "Vol ++"
       },
       "layer1": {
-        "action": "media",
-        "value": "Volume_Up",
+        "action": "key",
+        "value": "Right",
         "modifiers": [],
         "display": "Vol ++"
       },
@@ -228,8 +228,8 @@
         "display": "Voll --"
       },
       "layer1": {
-        "action": "media",
-        "value": "Volume_Down",
+        "action": "key",
+        "value": "Right",
         "modifiers": [],
         "display": "Voll --"
       },
@@ -342,7 +342,7 @@
       }
     },
     "Brightness": 10,
-    "ColorMode": "breathing",
+    "ColorMode": "solid",
     "Colors": [
       "#ff00d8"
     ],
