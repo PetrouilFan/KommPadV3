@@ -389,7 +389,8 @@ class ButtonSettingsDialog(QDialog):
                 self.mod_group.setVisible(False)
             elif value == "Open_Web":
                 self.additional_input.setVisible(True)
-                self.additional_input.setPlaceholderText("Enter URL (e.g., https://example.com)")                # Hide modifiers for Open_Web
+                self.additional_input.setPlaceholderText("Enter URL (e.g., https://example.com)")
+                # Hide modifiers for Open_Web
                 self.mod_group.setVisible(False)
             elif value == "Text":
                 self.additional_input.setVisible(True)

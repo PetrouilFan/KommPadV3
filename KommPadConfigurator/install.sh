@@ -33,6 +33,10 @@ info "Python $PY_VERSION detected."
 if command -v uv &>/dev/null; then
     info "uv is already installed."
 else
+    if ! command -v curl &>/dev/null; then
+        error "Error: curl is required to install uv. Please install curl first."
+        exit 1
+    fi
     info "Installing uv..."
     curl -LsSf https://astral.sh/uv/install.sh | sh
     export PATH="$HOME/.local/bin:$PATH"

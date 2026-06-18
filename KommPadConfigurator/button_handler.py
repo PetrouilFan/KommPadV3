@@ -60,7 +60,7 @@ def _resolve_app_command(app_name):
     2. If app_name matches a known alias, resolve to platform binary
     3. If app_name is found in PATH, use it as-is
     4. On Windows, try appending .exe if not found
-    5. Return None if nothing works
+    5. Return the original name as-is (subprocess will report the error)
     """
     platform_key = _get_platform_key()
     

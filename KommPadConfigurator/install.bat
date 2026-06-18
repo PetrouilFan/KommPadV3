@@ -15,8 +15,10 @@ if %ERRORLEVEL% equ 0 (
     )
 )
 
-for /f "tokens=2 delims=." %%i in ('%PYTHON_CMD% -c "import sys; print(sys.version_info.minor)"') do set PY_MINOR=%%i
-for /f "tokens=2 delims=." %%i in ('%PYTHON_CMD% -c "import sys; print(sys.version_info.major)"') do set PY_MAJOR=%%i
+for /f "tokens=1,2 delims=." %%i in ('%PYTHON_CMD% -c "import sys; print(f\"{sys.version_info.major}.{sys.version_info.minor}\")"') do (
+    set PY_MAJOR=%%i
+    set PY_MINOR=%%j
+)
 
 if %PY_MAJOR% lss 3 (
     echo Error: Python version is too old. ^>=3.12 is required.
