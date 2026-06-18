@@ -15,6 +15,12 @@ import json
 from color_picker import ColorPickerDialog
 import os
 
+# Resolve config.json path relative to this script's parent (KommPadConfigurator/),
+# NOT relative to CWD. This ensures both the tray app and UI always read/write
+# the same file regardless of where the process was launched from.
+_CONFIG_DIR = os.path.dirname(os.path.abspath(__file__))
+CONFIG_PATH = os.path.join(_CONFIG_DIR, '..', 'config.json')
+
 
 class SettingsDialog(QDialog):
     """Modern popup dialog for application settings configuration"""
@@ -781,8 +787,8 @@ class SettingsDialog(QDialog):
             )
             
             if file_path:
-                if os.path.exists("config.json"):
-                    with open("config.json", 'r') as source:
+                if os.path.exists(CONFIG_PATH):
+                    with open(CONFIG_PATH, 'r') as source:
                         config = json.load(source)
                     
                     with open(file_path, 'w') as target:
@@ -814,7 +820,7 @@ class SettingsDialog(QDialog):
                     raise ValueError("Invalid configuration file format")
                 
                 # Save imported config
-                with open("config.json", 'w') as f:
+                with open(CONFIG_PATH, 'w') as f:
                     json.dump(imported_config, f, indent=2)
                 
                 # Reload settings from the imported config
@@ -858,7 +864,7 @@ class SettingsDialog(QDialog):
                 default_config = {
                     "device": {
                         "max_layers": 4,
-                        "COM": "COM12",
+                        "COM": "",
                         "AccentColor": "#D51BBF"
                     },
                     "settings": {
@@ -871,7 +877,7 @@ class SettingsDialog(QDialog):
                 }
                 
                 # Save default config
-                with open("config.json", 'w') as f:
+                with open(CONFIG_PATH, 'w') as f:
                     json.dump(default_config, f, indent=2)
                 
                 # Update parent if available
@@ -940,8 +946,8 @@ class SettingsDialog(QDialog):
     def load_settings(self):
         """Load settings from config file"""
         try:
-            if os.path.exists("config.json"):
-                with open("config.json", 'r') as f:
+            if os.path.exists(CONFIG_PATH):
+                with open(CONFIG_PATH, 'r') as f:
                     config = json.load(f)
                 
                 # Load settings values
@@ -978,8 +984,8 @@ class SettingsDialog(QDialog):
         try:
             # Read existing config or create new one
             config = {}
-            if os.path.exists("config.json"):
-                with open("config.json", 'r') as f:
+            if os.path.exists(CONFIG_PATH):
+                with open(CONFIG_PATH, 'r') as f:
                     config = json.load(f)
             
             # Update settings section
@@ -998,7 +1004,7 @@ class SettingsDialog(QDialog):
             config["device"]["AccentColor"] = self.accent_color
             
             # Save config file
-            with open("config.json", 'w') as f:
+            with open(CONFIG_PATH, 'w') as f:
                 json.dump(config, f, indent=2)
             
             # Update parent window if available

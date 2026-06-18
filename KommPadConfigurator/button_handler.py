@@ -7,9 +7,88 @@ from pynput.keyboard import Key, Controller
 from serial_utils import write_serial
 import subprocess
 import os
+import sys
+import shutil
 
 # Initialize keyboard controller
 keyboard = Controller()
+
+# Platform-aware application name mappings.
+# Keys are human-readable names stored in config.json.
+# Values map to platform-specific binary names.
+APP_ALIASES = {
+    'spotify': {
+        'linux': 'spotify',
+        'windows': 'Spotify.exe',
+    },
+    'discord': {
+        'linux': 'discord',
+        'windows': 'Discord.exe',
+    },
+    'firefox': {
+        'linux': 'firefox',
+        'windows': 'firefox.exe',
+    },
+    'chrome': {
+        'linux': 'google-chrome',
+        'windows': 'chrome.exe',
+    },
+    'code': {
+        'linux': 'code',
+        'windows': 'Code.exe',
+    },
+    'notepad': {
+        'linux': 'notepadqq',  # or any text editor
+        'windows': 'notepad.exe',
+    },
+}
+
+def _get_platform_key():
+    """Return the current platform key for APP_ALIASES lookup."""
+    if sys.platform == 'linux':
+        return 'linux'
+    elif os.name == 'nt':
+        return 'windows'
+    return None
+
+def _resolve_app_command(app_name):
+    """
+    Resolve a human-readable app name to a platform-specific command.
+    
+    Resolution order:
+    1. If app_name is an absolute path that exists, use it directly
+    2. If app_name matches a known alias, resolve to platform binary
+    3. If app_name is found in PATH, use it as-is
+    4. On Windows, try appending .exe if not found
+    5. Return None if nothing works
+    """
+    platform_key = _get_platform_key()
+    
+    # 1. Absolute path that exists
+    if os.path.isabs(app_name) and os.path.exists(app_name):
+        return app_name
+    
+    # 2. Check alias table
+    name_lower = app_name.lower().strip()
+    if name_lower in APP_ALIASES and platform_key:
+        resolved = APP_ALIASES[name_lower].get(platform_key, app_name)
+        # Verify the resolved command exists
+        if shutil.which(resolved):
+            return resolved
+        # Fall through to try raw name
+    
+    # 3. Try the name as-is (works for 'spotify', 'firefox', etc. on Linux)
+    if shutil.which(app_name):
+        return app_name
+    
+    # 4. On Windows, try appending .exe
+    if os.name == 'nt' and not app_name.lower().endswith('.exe'):
+        exe_name = app_name + '.exe'
+        if shutil.which(exe_name):
+            return exe_name
+    
+    # 5. Return the original name — let subprocess report the error
+    return app_name
 
 def get_key_from_string(key_str):
     """Convert string representation of key to pynput Key object if special key"""
@@ -148,26 +227,13 @@ def execute_function_action(function_name, modifiers=None):
             exe_path = next((mod[4:] for mod in modifiers if mod.startswith("exe:")), None)
             if exe_path:
                 try:
-                    # Try different approaches to launch the application
-                    if os.path.isabs(exe_path) and os.path.exists(exe_path):
-                        # Absolute path that exists
-                        subprocess.Popen([exe_path])
-                        print(f"Opening application: {exe_path}")
-                    elif exe_path.endswith('.exe'):
-                        # Try to find the executable in PATH or use shell=True for Windows
-                        if os.name == 'nt':  # Windows
-                            subprocess.Popen(exe_path, shell=True)
-                            print(f"Opening application via shell: {exe_path}")
-                        else:
-                            subprocess.Popen([exe_path])
-                            print(f"Opening application: {exe_path}")
-                    else:
-                        # Treat as application name and let the shell handle it
-                        subprocess.Popen(exe_path, shell=True)
-                        print(f"Opening application via shell: {exe_path}")
+                    # Resolve the app name to a platform-specific command
+                    resolved = _resolve_app_command(exe_path)
+                    subprocess.Popen([resolved])
+                    print(f"Opening application: {resolved}")
                 except FileNotFoundError:
                     print(f"Application not found: {exe_path}")
-                    print("Make sure the executable path is correct or the application is installed")
+                    print("Make sure the application is installed or the path is correct")
                 except Exception as e:
                     print(f"Error opening application: {e}")
                     print(f"Tried to open: {exe_path}")

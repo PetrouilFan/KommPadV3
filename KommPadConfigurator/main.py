@@ -457,18 +457,19 @@ def open_config_file():
             print("Launching KommPad UI Configurator...")
         else:
             print(f"UI configurator not found at: {ui_script_path}")
-            # Fallback to opening config file in text editor
+            # Fallback to opening config file with platform-appropriate tool
             if os.path.exists(CONFIG_PATH):
                 if os.name == 'nt':  # Windows
                     os.startfile(CONFIG_PATH)
-                elif os.name == 'posix':  # macOS and Linux
-                    print("DEBUG: Opening config file with macOS/Linux default application")
+                elif sys.platform == 'linux':  # Linux
+                    subprocess.call(['xdg-open', CONFIG_PATH])
+                elif sys.platform == 'darwin':  # macOS
                     subprocess.call(['open', CONFIG_PATH])
             else:
-                print(f"DEBUG: Config file not found at: {CONFIG_PATH}")
+                print(f"Config file not found at: {CONFIG_PATH}")
     except Exception as e:
         print(f"Error launching configurator: {e}")
-        print(f"DEBUG: Exception details: {type(e).__name__}: {str(e)}")
+        print(f"Exception details: {type(e).__name__}: {str(e)}")
 
 def reload_config():
     """Reload the configuration file"""

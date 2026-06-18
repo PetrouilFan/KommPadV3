@@ -1,6 +1,6 @@
 {
   "device": {
-    "COM": "COM12",
+    "COM": "",
     "AccentColor": "#c835d7"
   },
   "mappings": {
@@ -248,7 +248,7 @@
     },
     "dial1": {
       "layer0": {
-        "exe": "Spotify.exe",
+        "exe": "Spotify",
         "min": 0,
         "max": 80,
         "display": "Spotify"
@@ -274,7 +274,7 @@
     },
     "dial2": {
       "layer0": {
-        "exe": "Discord.exe",
+        "exe": "Discord",
         "min": 0,
         "max": 100,
         "display": "Discord"

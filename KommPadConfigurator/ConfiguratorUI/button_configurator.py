@@ -125,7 +125,7 @@ class ButtonSettingsDialog(QDialog):
         # Dialog title
         title = QLabel(f"Configure {self.button_id}")
         title.setAlignment(Qt.AlignCenter)
-        title.setFont(QFont("Segoe UI", 20, QFont.Bold))
+        title.setFont(QFont("JetBrains Mono", 20, QFont.Bold))
         title.setStyleSheet("color: #888888; margin-bottom: 20px;")
         layout.addWidget(title)
         
@@ -137,12 +137,12 @@ class ButtonSettingsDialog(QDialog):
         name_group = QVBoxLayout()
         name_group.setSpacing(8)
         name_label = QLabel("Display Name")
-        name_label.setFont(QFont("Segoe UI", 16, QFont.Bold))
+        name_label.setFont(QFont("JetBrains Mono", 16, QFont.Bold))
         name_group.addWidget(name_label)
         
         self.display_name_input = QLineEdit()
         self.display_name_input.setPlaceholderText("Enter button name...")
-        self.display_name_input.setFont(QFont("Segoe UI", 14))
+        self.display_name_input.setFont(QFont("JetBrains Mono", 14))
         self.display_name_input.setContextMenuPolicy(Qt.CustomContextMenu)
         self.display_name_input.customContextMenuRequested.connect(self.show_custom_context_menu)
         name_group.addWidget(self.display_name_input)
@@ -152,7 +152,7 @@ class ButtonSettingsDialog(QDialog):
         action_group = QVBoxLayout()
         action_group.setSpacing(8)
         action_label = QLabel("Action Type")
-        action_label.setFont(QFont("Segoe UI", 16, QFont.Bold))
+        action_label.setFont(QFont("JetBrains Mono", 16, QFont.Bold))
         action_group.addWidget(action_label)
         
         self.action_type_combo = QComboBox()
@@ -162,7 +162,7 @@ class ButtonSettingsDialog(QDialog):
             "⚡ Function", 
             "📝 Macro"
         ])
-        self.action_type_combo.setFont(QFont("Segoe UI", 14))
+        self.action_type_combo.setFont(QFont("JetBrains Mono", 14))
         self.action_type_combo.currentTextChanged.connect(self.on_action_type_changed)
         action_group.addWidget(self.action_type_combo)
         form_layout.addLayout(action_group)
@@ -171,18 +171,18 @@ class ButtonSettingsDialog(QDialog):
         value_group = QVBoxLayout()
         value_group.setSpacing(8)
         value_label = QLabel("Action Value")
-        value_label.setFont(QFont("Segoe UI", 16, QFont.Bold))
+        value_label.setFont(QFont("JetBrains Mono", 16, QFont.Bold))
         value_group.addWidget(value_label)
         
         self.value_combo = QComboBox()
         self.value_combo.setEditable(False)  # Changed to non-editable for better control
-        self.value_combo.setFont(QFont("Segoe UI", 14))
+        self.value_combo.setFont(QFont("JetBrains Mono", 14))
         self.value_combo.currentTextChanged.connect(self.on_value_changed)
         value_group.addWidget(self.value_combo)
         
         # Additional input for function actions
         self.additional_input = QLineEdit()
-        self.additional_input.setFont(QFont("Segoe UI", 14))
+        self.additional_input.setFont(QFont("JetBrains Mono", 14))
         self.additional_input.setVisible(False)
         self.additional_input.setContextMenuPolicy(Qt.CustomContextMenu)
         self.additional_input.customContextMenuRequested.connect(self.show_custom_context_menu)
@@ -192,7 +192,7 @@ class ButtonSettingsDialog(QDialog):
         
         # Modifiers
         self.mod_group = QGroupBox("Modifier Keys")
-        self.mod_group.setFont(QFont("Segoe UI", 14, QFont.Bold))
+        self.mod_group.setFont(QFont("JetBrains Mono", 14, QFont.Bold))
         mod_layout = QHBoxLayout(self.mod_group)
 
         # Style for checkboxes matching UI3 dark theme
@@ -229,19 +229,19 @@ class ButtonSettingsDialog(QDialog):
         """
         
         self.ctrl_checkbox = QCheckBox("Ctrl")
-        self.ctrl_checkbox.setFont(QFont("Segoe UI", 14, QFont.Medium))
+        self.ctrl_checkbox.setFont(QFont("JetBrains Mono", 14, QFont.Medium))
         self.ctrl_checkbox.setStyleSheet(checkbox_style)
         
         self.alt_checkbox = QCheckBox("Alt")
-        self.alt_checkbox.setFont(QFont("Segoe UI", 14, QFont.Medium))
+        self.alt_checkbox.setFont(QFont("JetBrains Mono", 14, QFont.Medium))
         self.alt_checkbox.setStyleSheet(checkbox_style)
         
         self.shift_checkbox = QCheckBox("Shift")
-        self.shift_checkbox.setFont(QFont("Segoe UI", 14, QFont.Medium))
+        self.shift_checkbox.setFont(QFont("JetBrains Mono", 14, QFont.Medium))
         self.shift_checkbox.setStyleSheet(checkbox_style)
         
         self.win_checkbox = QCheckBox("Win")
-        self.win_checkbox.setFont(QFont("Segoe UI", 14, QFont.Medium))
+        self.win_checkbox.setFont(QFont("JetBrains Mono", 14, QFont.Medium))
         self.win_checkbox.setStyleSheet(checkbox_style)
         
         mod_layout.addWidget(self.ctrl_checkbox)
@@ -259,7 +259,7 @@ class ButtonSettingsDialog(QDialog):
         
         # Cancel button with UI3 dark theme styling
         cancel_btn = QPushButton("Cancel")
-        cancel_btn.setFont(QFont("Segoe UI", 14, QFont.Medium))
+        cancel_btn.setFont(QFont("JetBrains Mono", 14, QFont.Medium))
         cancel_btn.setMinimumSize(120, 50)
         cancel_btn.setStyleSheet("""
             QPushButton {
@@ -285,7 +285,7 @@ class ButtonSettingsDialog(QDialog):
         
         # OK button with UI3 accent color
         ok_btn = QPushButton("Save Settings")
-        ok_btn.setFont(QFont("Segoe UI", 14, QFont.Medium))
+        ok_btn.setFont(QFont("JetBrains Mono", 14, QFont.Medium))
         ok_btn.setMinimumSize(140, 50)
         ok_btn.setStyleSheet("""
             QPushButton {
@@ -384,13 +384,12 @@ class ButtonSettingsDialog(QDialog):
         if current_action == "⚡ Function":
             if value == "Open_App":
                 self.additional_input.setVisible(True)
-                self.additional_input.setPlaceholderText("Enter executable path (e.g., notepad.exe)")
+                self.additional_input.setPlaceholderText("Enter application name (e.g., spotify, firefox)")
                 # Hide modifiers for Open_App
                 self.mod_group.setVisible(False)
             elif value == "Open_Web":
                 self.additional_input.setVisible(True)
-                self.additional_input.setPlaceholderText("Enter URL (e.g., https://example.com)")
-                # Hide modifiers for Open_Web
+                self.additional_input.setPlaceholderText("Enter URL (e.g., https://example.com)")                # Hide modifiers for Open_Web
                 self.mod_group.setVisible(False)
             elif value == "Text":
                 self.additional_input.setVisible(True)

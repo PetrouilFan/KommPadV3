@@ -9,6 +9,12 @@ from dial_configurator import DialSettingsDialog
 from settings_configurator import SettingsDialog
 import json
 
+# Resolve config.json path relative to this script's parent (KommPadConfigurator/),
+# NOT relative to CWD. This ensures both the tray app and UI always read/write
+# the same file regardless of where the process was launched from.
+_CONFIG_DIR = os.path.dirname(os.path.abspath(__file__))
+CONFIG_PATH = os.path.join(_CONFIG_DIR, '..', 'config.json')
+
 class MainWindow(QWidget):
     def __init__(self):
         super().__init__()
@@ -612,7 +618,7 @@ class MainWindow(QWidget):
     def get_button_config_from_json(self, button_num):
         """Get button configuration directly from JSON file"""
         try:
-            with open("config.json", 'r') as f:
+            with open(CONFIG_PATH, 'r') as f:
                 config_data = json.load(f)
             
             if "mappings" not in config_data:
@@ -648,8 +654,10 @@ class MainWindow(QWidget):
             print(f"Error reading config from JSON: {e}")
             return None
     
-    def save_configuration(self, filename="config.json"):
+    def save_configuration(self, filename=None):
         """Save button configurations to file"""
+        if filename is None:
+            filename = CONFIG_PATH
         try:
             # Save current layer to mappings before saving
             if hasattr(self, 'full_mappings'):
@@ -663,7 +671,7 @@ class MainWindow(QWidget):
                 existing_config = {
                     "device": {
                         "max_layers": 4,
-                        "COM": "COM12"
+                        "COM": ""
                     }
                 }
             
@@ -693,8 +701,10 @@ class MainWindow(QWidget):
         except Exception as e:
             print(f"Error saving configuration: {e}")
     
-    def load_configuration(self, filename="config.json"):
+    def load_configuration(self, filename=None):
         """Load button configurations from file"""
+        if filename is None:
+            filename = CONFIG_PATH
         try:
             with open(filename, 'r') as f:
                 config_data = json.load(f)
