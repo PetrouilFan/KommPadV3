@@ -1,0 +1,15 @@
+[project]
+name = "kommpad-configurator"
+version = "0.1.0"
+description = "KommPad V3 macropad configurator"
+requires-python = ">=3.12"
+dependencies = [
+    "pystray",
+    "pynput",
+    "Pillow",
+    "PyQt5",
+    "pyserial",
+]
+
+[tool.uv]
+package = false
